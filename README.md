@@ -74,22 +74,27 @@ Format de nos fichiers CSV (une ligne par réglage et par graine) : colonnes et 
 
 | Instance | Graine | Tentatives | Succès | Taux |
 |---|---|---|---|---|
-| `cours_3` | 101 | … | … | … |
-| `cours_3` | 202 | … | … | … |
-| `cours_3` | 303 | … | … | … |
-| **Total** | | … | … | … |
+| `cours_3` | 101 | 300 | 196 | 65,3 % |
+| `cours_3` | 202 | 300 | 198 | 66,0 % |
+| `cours_3` | 303 | 300 | 201 | 67,0 % |
+| **Total** | | 900 | 595 | 66,1 % |
 
 Écart entre notre prédiction et notre mesure, et explication :
-
-…
+Notre prédiction était de 66,7 % (2/3 : l'échec n'arrive que si A est tiré en premier). Nous avons mesuré 595 succès sur 900 tentatives, soit 66,1 %, un écart de 0,6 point. Cet écart s'explique par le caractère aléatoire du tirage : pour 900 tentatives, l'écart-type théorique est d'environ 1,6 point (racine de p(1 − p)/n avec p = 2/3), et l'écart observé est bien inférieur. Les taux par graine (65,3 %, 66,0 % et 67,0 %) restent aussi dans la marge attendue pour 300 tentatives (environ 2,7 points). La mesure confirme donc la prédiction.
 
 Notre solveur à budget sur `cours_3` et sur `impossible_3` (budget utilisé, réponse obtenue, témoin éventuel) :
-
-…
+Le solveur renvoie INCONNU quand toutes les tentatives échouent, parce que chaque tentative est un tirage aléatoire qui n'explore qu'un seul chemin parmi les combinaisons possibles : un échec ne prouve donc pas qu'il n'existe aucune solution. Ce que l'on peut conclure : si une tentative réussit, on obtient un témoin que `valider` confirme, donc la réponse OUI est certaine ; si le budget est épuisé sans succès, on peut seulement dire qu'aucune solution n'a été trouvée avec ce budget, et plus le budget est grand, plus l'existence d'une solution devient peu plausible (sur `cours_3`, échouer 300 fois de suite a une probabilité de (1/3)^300, pratiquement nulle). Ce que l'on ne peut pas conclure : que l'instance est impossible, car une solution peut exister avec une probabilité de tirage très faible, et le budget peut être trop petit pour la trouver.
 
 **Pourquoi le solveur renvoie-t-il `INCONNU` quand toutes les tentatives échouent ? Que peut-on conclure, et que ne peut-on pas conclure ?**
+Le solveur renvoie `INCONNU` lorsque toutes les tentatives autorisées par le budget échouent à trouver un témoin valide.
 
-…
+On peut conclure :
+- si une tentative réussit, `valider` confirme le témoin, donc la réponse `OUI` est certaine ;
+- si le budget est épuisé sans succès, aucun témoin n'a été trouvé avec ce budget. Plus le budget est grand, moins une solution « facile à tirer » est plausible (sur `cours_3`, échouer 300 fois de suite a une probabilité de (1/3)^300).
+
+On ne peut pas conclure que l'instance est impossible : une solution peut avoir une probabilité de tirage très faible, et le budget peut être trop petit pour la trouver. Prouver l'impossibilité demande une méthode exhaustive ou une preuve mathématique.
+
+Ainsi, `INCONNU` ne signifie pas `NON`.
 
 ---
 
