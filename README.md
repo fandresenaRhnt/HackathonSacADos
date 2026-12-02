@@ -112,7 +112,15 @@ Ainsi, `INCONNU` ne signifie pas `NON`.
 
 Comment nous calculons les probabilités, le cumul et le cas où les arrondis empêchent tout dépassement :
 
-…
+…Notre fonction `choisir(candidats, scores, T, rng)` ne tire qu'un seul nombre u dans [0, 1[ par choix, avec le générateur initialisé par la graine, ce qui rend les résultats reproductibles.
+
+- **Probabilités** : pour T > 0, on calcule m = max des scores des candidats admissibles, aᵢ = exp((qᵢ − m) / T), puis Pᵢ = aᵢ / Σ aⱼ. Retrancher m évite les dépassements de capacité (le plus grand terme vaut exp(0) = 1).
+- **Cumul** : on parcourt les candidats dans l'ordre en cumulant les Pᵢ, et on renvoie le premier dont le cumul dépasse strictement u.
+- **Arrondis** : si, à cause des arrondis flottants, aucun cumul ne dépasse u (par exemple un cumul final de 0,9999999), on renvoie le dernier candidat.
+- **Glouton (T = 0)** : on garde les candidats de score maximal et on en tire un uniformément avec le même u (indice ⌊u × k⌋ parmi les k ex æquo).
+- **Uniforme** : sans scores, on renvoie le candidat d'indice ⌊u × nombre de candidats⌋.
+
+Vérification : sur `cours_3` avec les densités brutes et T = 0,10, u = 0,60 renvoie B, ce qui correspond à notre calcul à la main de la question 5.
 
 ### Question 5 — calcul à la main (`cours_3`, densités brutes, T = 0,10)
 
