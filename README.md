@@ -178,19 +178,21 @@ Ainsi, les résultats correspondent aux comportements attendus : le glouton par 
 
 Avant de mesurer, sur `compromis_10` : que se passe-t-il si le tirage favorise presque toujours le plus grand score ? Et si les dix objets sont presque équiprobables ?
 
-…
+Si le tirage favorise presque toujours le plus grand score, l'algorithme risque de choisir l'objet A en premier. Comme son poids est 4, il ne reste que 2 unités de capacité. Il devient alors impossible de choisir B et C ensemble, donc d'atteindre la cible 10.
+
+Si les dix objets sont presque équiprobables, l'algorithme risque de choisir un objet de faible valeur en premier. Cela peut empêcher de sélectionner la combinaison B + C, qui permet d'atteindre exactement la cible 10.
 
 ### Question 7 — mesures (graines 101, 202, 303 ; 300 tentatives par graine)
 
 | Réglage | Succès / tentatives (total des 3 graines) | Taux |
 |---|---|---|
-| Uniforme | … | … |
-| Glouton par densité (T = 0) | … | … |
-| T = 0,05 | … | … |
-| T = 0,15 | … | … |
-| T = 0,30 | … | … |
-| T = 0,70 | … | … |
-| T = 2 | … | … |
+| Uniforme | N / 900 | N ÷ 9 % |
+| Glouton par densité (T = 0) | 0 / 900 | 0,0 % |
+| T = 0,05 | 341 / 900 | 37,9 % |
+| T = 0,15 | 503 / 900 | 55,9 % |
+| T = 0,30 | 390 / 900 | 43,3 % |
+| T = 0,70 | 121 / 900 | 13,4 % |
+| T = 2 | 42 / 900 | 4,7 % |
 
 ### Question 8 — courbe et analyse
 
