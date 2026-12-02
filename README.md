@@ -116,11 +116,13 @@ Comment nous calculons les probabilités, le cumul et le cas où les arrondis em
 
 | Objet | Densité qᵢ | aᵢ | Pᵢ | Cumul |
 |---|---|---|---|---|
-| A | … | … | … | … |
-| B | … | … | … | … |
-| C | … | … | … | … |
+| A | 7/4 = 1,75 | 1 | 0,5350 | 0,5350 |
+| B | 5/3 ≈ 1,6667 | 0,4346 | 0,2325 | 0,7675 |
+| C | 5/3 ≈ 1,6667 | 0,4346 | 0,2325 | 1,0000 |
 
-Somme des probabilités : … · Objet tiré pour u = 0,60 : …
+Somme des probabilités : 0,5350 + 0,2325 + 0,2325 = 1,0000 · Objet tiré pour u = 0,60 : **B** (le cumul de A, 0,5350, ne dépasse pas 0,60, alors que celui de B, 0,7675, le dépasse).
+
+Méthode : m = max qⱼ = 1,75 ; aᵢ = exp((qᵢ − m) / T) avec T = 0,10 ; Pᵢ = aᵢ / Σ aⱼ. A a la plus forte densité, donc la plus forte probabilité. B et C ont la même densité, donc la même probabilité.
 
 ### Question 6 — vérification et mesures
 
