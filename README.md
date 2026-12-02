@@ -239,20 +239,29 @@ Quelle stratégie trouve le plus souvent une solution avec un budget fixé, et d
 Cochez une case :
 
 - [ ] Aucun membre du groupe n'a utilisé d'outil d'IA pour ce hackathon.
-- [ ] Un ou plusieurs membres ont utilisé des outils d'IA, détaillés ci-dessous.
+- [x] Un ou plusieurs membres ont utilisé des outils d'IA, détaillés ci-dessous.
 
 ### Outils utilisés
 
 | Membre | Outil (nom, version ou modèle) | Usage (comprendre, concevoir, coder, déboguer, rédiger, traduire…) | Parties concernées (fichiers, fonctions, questions) |
 |---|---|---|---|
-| … | … | … | … |
+| RANDRIAMBANONA Valisoa Natacha | Claude (Anthropic), via claude.ai | Comprendre l'énoncé et les notions (graine, validateur), vérifier un calcul, rédiger une première version de réponses, écrire le code de `choisir`, apprendre à utiliser GitHub et Git | Partie 1 question 1 ; Partie 2 questions 4 et 5 ; prise en main de GitHub (dépôt, clone, pull, push) |
 
 ### Principales invites (prompts)
 
 Copiez les invites les plus importantes, telles qu'elles ont été écrites, en indiquant le membre concerné. Ajoutez le lien de partage de la conversation si l'outil le permet.
 
-1. …
-2. …
+Membre concerné : RANDRIAMBANONA Valisoa Natacha
+
+1. « Aidez moi à résoudre l'exercice , la question 1 de la partie 1» (énoncé en PDF joint)
+   - *Objectif :* obtenir le calcul de la question 1 (poids, valeur, verdict, probabilité de succès) pour le comparer à notre propre calcul.
+2. « c'est quoi le graine et comment est le verdict des validateurs »
+3. « je veux que vous me guider pas à pas à faire mon premier dépôt, avec la description et les autres options »
+4. « comment faire sorte que seulement la partie que j'ai fait est copié ou enregistré dans notre dépot de projet ensemble dans le repo de notre groupe »
+5. « Aidez à comprendre et repondre la question 5 de la partie 2 »
+6. «  obtenir une explication et un code pour `choisir` (glouton et softmax) à tester et à adapter.»
+
+
 
 ### Ce que nous avons fait des réponses
 
