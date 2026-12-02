@@ -4,8 +4,6 @@ import math
 # FONCTION VALIDER (knapsackvalidator)
 # Ceci est la fonction qui est partagee pour tous les solveurs
 
-
-
 def valider(objets, K, V, indices):
 
     n = len(objets) # nombre d'objets
@@ -60,7 +58,7 @@ def choisir(candidats, rng, scores=None, T=None):
     return choisir_softmax(candidats, scores, T, rng)
 
 
-# FONCTION TENTATIVE
+# FONCTION TENTATIVE, partant du sac vide
 
 def tentative(objets, K, V, rng, scores=None, T=None):
 
@@ -88,7 +86,7 @@ def tentative(objets, K, V, rng, scores=None, T=None):
 
         poids_total += objets[i][0]
 
-
+#  solveur à budget qui enchaîne les tentatives
 def solveur_budget(objets, K, V, rng, budget, scores=None, T=None):
     for _ in range(budget):
         temoin = tentative(objets, K, V, rng, scores=scores, T=T)
@@ -97,12 +95,21 @@ def solveur_budget(objets, K, V, rng, budget, scores=None, T=None):
     return "INCONNU", None
 
 
-# FONCTION QUALITES
+# FONCTION QUALITES ou scores, selon le critère choisi (valeur ou densité)
 
 def qualites(objets, critere="valeur"):
     if critere == "valeur":
-        return [o["valeur"] for o in objets]
+        return [o[1] for o in objets]
     elif critere == "densite":
-        return [o["valeur"] / o["poids"] for o in objets]
+        return [o[1] / o[0] for o in objets]
     else:
         raise ValueError(f"critère inconnu : {critere}")
+
+# normalisation minmax
+def normaliser_minmax(scores):
+    """Ramène les scores dans [0, 1], UNE SEULE FOIS par instance
+    (sur tous les objets, pas recalculé à chaque étape de la tentative)."""
+    lo, hi = min(scores), max(scores)
+    if hi == lo:
+        return [1.0 for _ in scores]
+    return [(s - lo) / (hi - lo) for s in scores]
