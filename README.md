@@ -32,6 +32,8 @@ Commandes pour relancer chaque expérience, depuis la racine du dépôt :
 
 ```
 py -m experiences.p1_controle
+py -m experiences.p2_verif_tirage
+py -m experiences.p3_qualite6
 ```
 
 Organisation du dépôt (un mot par fichier ou dossier) :
@@ -103,8 +105,8 @@ Ainsi, `INCONNU` ne signifie pas `NON`.
 
 ### `qualite_6` : prévision AVANT exécution
 
-- Premier choix du glouton par valeur : … ; conséquence sur le remplissage : …
-- Premier choix du glouton par densité : … ; conséquence sur le remplissage : …
+- Premier choix du glouton par valeur : l'objet (9, 19) notons pas X car son score qualites est 19 contre 5 pour chacun des cinq objets (2, 5) notons par Y ; conséquence sur le remplissage : après avoir pris X, il ne reste que 10 − 9 = 1 kg de capacité. Aucun objet Y (poids 2) ne peut plus entrer. Le sac reste bloqué à une valeur de 19, alors que la cible est 25 : le glouton par valeur échoue systématiquement (taux de succès attendu : 0 %)
+- Premier choix du glouton par densité :un objet Y (2, 5), au hasard parmi les cinq, car leur score qualite = 5/2 = 2,5 dépasse celui de X (19/9 ≈ 2,111).; conséquence sur le remplissage : une fois le premier Y pris, il reste 8 kg, ce qui exclut déjà X (9 kg) pour toujours. Le solveur continue donc à empiler des Y : après le cinquième, le poids total est 10 ≤ 10 et la valeur totale est 25 ≥ 25. Le glouton par densité réussit systématiquement (taux de succès attendu : 100 %), quel que soit l'ordre dans lequel les cinq Y identiques sont tirés
 
 ### Question 4 — notre tirage pondéré
 
