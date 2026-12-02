@@ -23,10 +23,10 @@ Sujet : [github.com/AndryRAB/hackathon-sac-a-dos](https://github.com/AndryRAB/ha
 | | |
 |---|---|
 | **Langage et version** | Python 3.14.10 |
-| **Bibliothèques utilisées** (et pourquoi) | `random` (tirages aléatoires et graines), `math` (fonction `exp` du softmax) |
-| **Générateur pseudo-aléatoire** | `random` de Python, initialisé par `random.seed(graine)` avant chaque série de 300 tentatives |
+| **Bibliothèques utilisées** (et pourquoi) | `random` (choix aléatoires et graines), `json` (lecture des instances au format JSON), `csv` (enregistrement des résultats de nos expériences dans des fichiers CSV), `math` (calculs, notamment `exp` du softmax) |
+| **Générateur pseudo-aléatoire** | Mersenne Twister (module `random` de Python), générateur `rng = random.Random(graine)` initialisé avec la graine |
 | **Graines** | 101, 202, 303 |
-| **Tentatives par graine et par réglage** | 300 tentatives pour chaque graine, avec le réglage uniforme. |
+| **Tentatives par graine et par réglage** | 00 tentatives pour chaque graine, avec le réglage uniforme. |
 
 Commandes pour relancer chaque expérience, depuis la racine du dépôt :
 
@@ -66,9 +66,9 @@ Format de nos fichiers CSV (une ligne par réglage et par graine) : colonnes et 
 
 ### Questions 2 et 3 — nos choix d'implémentation
 
-- Représentation des objets, d'une décision x et d'un témoin : les objets sont représentés par une liste de dictionnaires `{"nom": "A", "poids": 4, "valeur": 7}`, avec la capacité K et la valeur cible V. Une décision x est vue comme une liste binaire (xᵢ = 1 si l'objet i est pris, 0 sinon) ; dans notre code, elle est représentée par la liste des indices des objets pris, par exemple `[1, 2]` pour {B, C}. Le témoin est une telle liste d'indices qui respecte les contraintes de capacité et de valeur.
-- Ce que vérifie notre fonction de validation, dans quel ordre : `valider()` vérifie d'abord l'absence de doublons dans les indices, puis la validité de chaque indice (entier compris entre 0 et le nombre d'objets moins 1) en cumulant le poids et la valeur. Enfin, elle vérifie que le poids total ne dépasse pas la capacité K et que la valeur totale atteint au moins la cible V. Elle renvoie `True` si la sélection est valide, sinon `False`.
-- Comment notre tentative liste les candidats (xⱼ = 0 et wⱼ + Σ wᵢxᵢ ≤ K) et s'arrête : `tentative()` commence avec une sélection vide. À chaque tour, si la valeur emportée atteint V, elle appelle `valider()` et renvoie les indices si la sélection est valide. Sinon elle construit la liste des candidats : les objets pas encore choisis (xⱼ = 0) dont l'ajout respecte la capacité, c'est-à-dire `poids_total + objets[i]["poids"] <= K`. S'il n'y a plus aucun candidat, elle s'arrête et renvoie `None` (échec). Sinon, `choisir()` tire un candidat au hasard, on l'ajoute à la sélection et on recommence.
+- Représentation des objets, d'une décision x et d'un témoin : les objets sont représentés par une liste de dictionnaires {"nom": "A", "poids": 4, "valeur": 7}, avec la capacité K et la valeur cible V. Une décision x est vue comme une liste binaire (xᵢ = 1 si l'objet i est pris, 0 sinon) ; dans notre code, elle est représentée par la liste des indices des objets pris, par exemple [1, 2] pour {B, C}. Le témoin est une telle liste d'indices qui respecte les contraintes de capacité et de valeur.
+- Ce que vérifie notre fonction de validation, dans quel ordre : valider() vérifie d'abord l'absence de doublons dans les indices, puis la validité de chaque indice (entier compris entre 0 et le nombre d'objets moins 1) en cumulant le poids et la valeur. Enfin, elle vérifie que le poids total ne dépasse pas la capacité K et que la valeur totale atteint au moins la cible V. Elle renvoie True si la sélection est valide, sinon False.
+- Comment notre tentative liste les candidats (xⱼ = 0 et wⱼ + Σ wᵢxᵢ ≤ K) et s'arrête : tentative() commence avec une sélection vide. À chaque tour, si la valeur emportée atteint V, elle appelle valider() et renvoie les indices si la sélection est valide. Sinon elle construit la liste des candidats : les objets pas encore choisis (xⱼ = 0) dont l'ajout respecte la capacité, c'est-à-dire poids_total + objets[i][0] <= K. S'il n'y a plus aucun candidat, elle s'arrête et renvoie None (échec). Sinon, choisir() tire un candidat au hasard, on l'ajoute à la sélection et on recommence.
 
 ### Premier contrôle
 
