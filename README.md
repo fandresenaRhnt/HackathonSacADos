@@ -258,7 +258,7 @@ Cochez une case :
 | Membre | Outil (nom, version ou modèle) | Usage (comprendre, concevoir, coder, déboguer, rédiger, traduire…) | Parties concernées (fichiers, fonctions, questions) |
 |---|---|---|---|
 | RANDRIAMBANONA Valisoa Natacha | Claude (Anthropic), via claude.ai | Comprendre l'énoncé et les notions (graine, validateur), vérifier un calcul, rédiger une première version de réponses, écrire le code de `choisir`, apprendre à utiliser GitHub et Git | Partie 1 question 1 ; Partie 2 questions 4 et 5 ; prise en main de GitHub (dépôt, clone, pull, push) |
-| RAZAFIHARIMAGA Lalasoa Patricia | Claude (Anthropic) et ChatGPT (OpenAI) | Comprendre les consignes, apprendre le fonctionnement des fonctions Python, mieux comprendre les choix d'implémentation, comprendre les méthodes de vérification et de mesure, et améliorer la compréhension des algorithmes utilisés. | Partie 1 : question 2 (fonctions `valider()`, `choisir()` et `tentative()`) ; Partie 2 : questions 2 et 3 (choix d'implémentation), question 6 (vérification et mesures), fonction `qualites()` ; Partie 3 : question 7 (mesures avec les graines 101, 202, 303 et 300 tentatives par graine). |
+| RAZAFIHARIMANGA Lalasoa Patricia | Claude (Anthropic) et ChatGPT (OpenAI) | Comprendre les consignes, apprendre le fonctionnement des fonctions Python, mieux comprendre les choix d'implémentation, comprendre les méthodes de vérification et de mesure, et améliorer la compréhension des algorithmes utilisés. | Partie 1 : question 2 (fonctions `valider()`, `choisir()` et `tentative()`) ; Partie 2 : questions 2 et 3 (choix d'implémentation), question 6 (vérification et mesures), fonction `qualites()` ; Partie 3 : question 7 (mesures avec les graines 101, 202, 303 et 300 tentatives par graine). |
 
 ### Principales invites (prompts)
 
@@ -300,9 +300,9 @@ Limite repérée : l'IA ne connaissait pas nos fichiers JSON ni notre code, et l
 
 | Membre | Contributions principales (parties, fichiers, fonctions) |
 |---|---|
-| … | … |
-| … | … |
-| … | … |
+| RANDRIAMBANONA Valisoa Natacha | Toutes les partie où l'on devait effectuer des calculs à la main et notamment verification des resultats donnees par le solveur: Partie 1 question 1 ; Partie 2 questions 4 et 5 ainsi que reponses a plusieurs questions dans le compte-rendu README.md |
+| RAHERINANTENAINA Mialy Fandresena | Organisation des dossiers, appel des fonctions écrites dans sacados/solveur.py, les fichiers de experiences/, fonction tentative(), ecriture des fichiers csv, etblissement de la courbe avec Excel |
+| RAZAFIHARIMANGA Lalasoa Patricia | Ecriture et tests des fonctions principales de sacados/solveur.py, fonction valider(), choisir(), la fonction de qualites(), calculs a la main, verification des resultats obtenus dans resultats/|
 
 ---
 
@@ -310,7 +310,10 @@ Limite repérée : l'IA ne connaissait pas nos fichiers JSON ni notre code, et l
 
 Personnes consultées hors du groupe, sites, documentation, livres :
 
-…
+Documentation officielle de python:https://docs.python.org/3/
+Documentation officielle de git: https://git-scm.com/docs/git
+Youtube pour des videos tutoriels sur le problème de sac à dos
+Cours de Python en L3 (Pour les notions sur les fichiers)
 
 ---
 
@@ -318,6 +321,6 @@ Nous certifions que ce compte rendu décrit fidèlement le travail du groupe, qu
 
 | Membre | Date |
 |---|---|
-| … | … |
-| … | … |
-| … | … |
+| RAHERINANTENAINA Mialy Fandresena | 02/12/26 |
+| RAZAFIHARIMANGA Lalasoa Patricia | 02/12/26 |
+| RANDRIAMBANONA Valisoa Natacha | 02/12/26 |
