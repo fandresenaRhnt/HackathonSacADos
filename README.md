@@ -23,15 +23,15 @@ Sujet : [github.com/AndryRAB/hackathon-sac-a-dos](https://github.com/AndryRAB/ha
 | | |
 |---|---|
 | **Langage et version** | Python 3.14.10 |
-| **Bibliothèques utilisées** (et pourquoi) | random-pour faire des choix aleatoires, json- pour de lire les données des instances  enregistrées dans les fichiers JSON, csv- afin d'enregistrer les résultats de nos expériences dans des fichiers CSV, math-pour effectuer les calculs,mathematiques-les formules dans le sujet et de noscours|
-| **Générateur pseudo-aléatoire** | Mersenne Twister par le biblio random, rng = random.Random(graine) |
-| **Graines** | … |
-| **Tentatives par graine et par réglage** | … |
+| **Bibliothèques utilisées** (et pourquoi) | `random` (choix aléatoires et graines), `json` (lecture des instances au format JSON), `csv` (enregistrement des résultats de nos expériences dans des fichiers CSV), `math` (calculs, notamment `exp` du softmax) |
+| **Générateur pseudo-aléatoire** | Mersenne Twister (module `random` de Python), générateur `rng = random.Random(graine)` initialisé avec la graine |
+| **Graines** | 101, 202, 303 |
+| **Tentatives par graine et par réglage** | 300 tentatives pour chaque graine, avec le réglage uniforme. |
 
 Commandes pour relancer chaque expérience, depuis la racine du dépôt :
 
 ```
-…
+py -m experiences.p1_controle
 ```
 
 Organisation du dépôt (un mot par fichier ou dossier) :
