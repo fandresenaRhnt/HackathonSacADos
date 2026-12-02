@@ -34,6 +34,9 @@ Commandes pour relancer chaque expérience, depuis la racine du dépôt :
 py -m experiences.p1_controle
 py -m experiences.p2_verif_tirage
 py -m experiences.p3_qualite6
+
+del resultats\p3_compromis10.csv #pour eviter les doublons
+py -m experiences.p3_temperature
 ```
 
 Organisation du dépôt (un mot par fichier ou dossier) :
@@ -194,7 +197,7 @@ Avant de mesurer, sur `compromis_10` : que se passe-t-il si le tirage favorise p
 
 ### Question 8 — courbe et analyse
 
-![Taux de succès en fonction de T](chemin/vers/notre_courbe.png)
+![Taux de succès en fonction de T](resultats/courbe_temperature.png)
 
 **Meilleur réglage essayé :** …
 
