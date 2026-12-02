@@ -201,11 +201,36 @@ Si les dix objets sont presque équiprobables, l'algorithme risque de choisir un
 
 ![Taux de succès en fonction de T](resultats/courbe_temperature.png)
 
-**Meilleur réglage essayé :** …
+**Meilleur réglage essayé :** T = 0,15, avec un taux de succès d'environ 503/900 = 0,5589 
+(55,9 % contre 2,1 % pour l'uniforme et 0 % pour le glouton pur)
 
 **Explication de sa position** (rôle du premier choix, objets encore admissibles au deuxième tirage) :
 
-…
+Le glouton (T = 0) choisit toujours l'objet A en premier, car sa densité 
+(1,75) est la meilleure de tous les objets. Mais une fois A pris, il ne reste 
+que 2 kg dans le sac, et aucun autre objet ne pèse moins de 3 kg : le sac reste 
+bloqué à une valeur de 7, loin de la cible de 10. C'est pour ça que le glouton 
+échoue à 100 % des tentatives (0/900)
+
+Avec une petite température comme T = 0,15, le tirage n'est plus obligé de 
+prendre A : B et C, qui ont presque la même densité (1,667), ont une vraie 
+chance d'être tirés en premier. Si B (ou C) est pris en premier, il reste 
+3 kg de capacité, et les objets encore admissibles pour le deuxième tirage 
+sont alors C (ou B) et les sept objets D (poids 3, valeur 1), soit 8 candidats. 
+Comme B et C ont une bien meilleure densité que les D, ils restent nettement 
+favorisés au deuxième tirage aussi, donc la tentative a une bonne chance de 
+réussir en prenant B puis C (ou l'inverse)
+
+Pour des températures plus grandes (0,70 puis 2), les probabilités deviennent 
+presque égales entre tous les objets, comme dans le tirage uniforme. Le 
+problème, c'est qu'il y a 7 objets D contre seulement 3 objets utiles (A, B, C), 
+donc la plupart des tirages tombent sur un D, qui ne sert à rien pour la cible. 
+Le taux retombe alors vers la valeur de l'uniforme (≈ 2,1 %)
+
+Le meilleur réglage, T = 0,15, est donc un compromis : assez petit pour éviter 
+presque toujours le piège de l'objet A, mais assez grand pour ne pas s'enfermer 
+dans ce piège comme le ferait un glouton pur, et laisser B et C être choisis 
+assez souvent avant les sept objets D
 
 ---
 
