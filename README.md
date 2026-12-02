@@ -208,35 +208,35 @@ Si les dix objets sont presque équiprobables, l'algorithme risque de choisir un
 
 ![Taux de succès en fonction de T](resultats/courbe_temperature.png)
 
-**Meilleur réglage essayé :** T = 0,15, avec un taux de succès d'environ 503/900 = 0,5589 
+**Meilleur réglage essayé :** T = 0,15, avec un taux de succès d'environ 503/900 = 0,5589
 (55,9 % contre 2,1 % pour l'uniforme et 0 % pour le glouton pur)
 
 **Explication de sa position** (rôle du premier choix, objets encore admissibles au deuxième tirage) :
 
-Le glouton (T = 0) choisit toujours l'objet A en premier, car sa densité 
-(1,75) est la meilleure de tous les objets. Mais une fois A pris, il ne reste 
-que 2 kg dans le sac, et aucun autre objet ne pèse moins de 3 kg : le sac reste 
-bloqué à une valeur de 7, loin de la cible de 10. C'est pour ça que le glouton 
+Le glouton (T = 0) choisit toujours l'objet A en premier, car sa densité
+(1,75) est la meilleure de tous les objets. Mais une fois A pris, il ne reste
+que 2 kg dans le sac, et aucun autre objet ne pèse moins de 3 kg : le sac reste
+bloqué à une valeur de 7, loin de la cible de 10. C'est pour ça que le glouton
 échoue à 100 % des tentatives (0/900)
 
-Avec une petite température comme T = 0,15, le tirage n'est plus obligé de 
-prendre A : B et C, qui ont presque la même densité (1,667), ont une vraie 
-chance d'être tirés en premier. Si B (ou C) est pris en premier, il reste 
-3 kg de capacité, et les objets encore admissibles pour le deuxième tirage 
-sont alors C (ou B) et les sept objets D (poids 3, valeur 1), soit 8 candidats. 
-Comme B et C ont une bien meilleure densité que les D, ils restent nettement 
-favorisés au deuxième tirage aussi, donc la tentative a une bonne chance de 
+Avec une petite température comme T = 0,15, le tirage n'est plus obligé de
+prendre A : B et C, qui ont presque la même densité (1,667), ont une vraie
+chance d'être tirés en premier. Si B (ou C) est pris en premier, il reste
+3 kg de capacité, et les objets encore admissibles pour le deuxième tirage
+sont alors C (ou B) et les sept objets D (poids 3, valeur 1), soit 8 candidats.
+Comme B et C ont une bien meilleure densité que les D, ils restent nettement
+favorisés au deuxième tirage aussi, donc la tentative a une bonne chance de
 réussir en prenant B puis C (ou l'inverse)
 
-Pour des températures plus grandes (0,70 puis 2), les probabilités deviennent 
-presque égales entre tous les objets, comme dans le tirage uniforme. Le 
-problème, c'est qu'il y a 7 objets D contre seulement 3 objets utiles (A, B, C), 
-donc la plupart des tirages tombent sur un D, qui ne sert à rien pour la cible. 
+Pour des températures plus grandes (0,70 puis 2), les probabilités deviennent
+presque égales entre tous les objets, comme dans le tirage uniforme. Le
+problème, c'est qu'il y a 7 objets D contre seulement 3 objets utiles (A, B, C),
+donc la plupart des tirages tombent sur un D, qui ne sert à rien pour la cible.
 Le taux retombe alors vers la valeur de l'uniforme (≈ 2,1 %)
 
-Le meilleur réglage, T = 0,15, est donc un compromis : assez petit pour éviter 
-presque toujours le piège de l'objet A, mais assez grand pour ne pas s'enfermer 
-dans ce piège comme le ferait un glouton pur, et laisser B et C être choisis 
+Le meilleur réglage, T = 0,15, est donc un compromis : assez petit pour éviter
+presque toujours le piège de l'objet A, mais assez grand pour ne pas s'enfermer
+dans ce piège comme le ferait un glouton pur, et laisser B et C être choisis
 assez souvent avant les sept objets D
 
 ---
@@ -265,29 +265,29 @@ La partie du tirage qui serait réutilisable pour choisir le prochain token d'un
 
 Quelle stratégie trouve le plus souvent une solution avec un budget fixé, et dans quelles conditions ? Appuyez chaque affirmation sur un chiffre mesuré.
 
-Toutes les stratégies ne sont pas mauvaises ni bonnes en soi. Cela dépend de la présence ou 
+Toutes les stratégies ne sont pas mauvaises ni bonnes en soi. Cela dépend de la présence ou
 non d'un piège dans l'instance
 
-Quand il n'y a pas de piège, l'uniforme suffit déjà très bien. Sur `cours_3`, 
-l'uniforme réussit 595/900 = 0,661 tentatives, proche de notre prédiction 
-théorique de 0,667 (2/3). Sur qualite_6, il réussit même 751/900 = 0,834, 
-car la plupart des combinaisons tirées au hasard finissent par atteindre la 
+Quand il n'y a pas de piège, l'uniforme suffit déjà très bien. Sur `cours_3`,
+l'uniforme réussit 595/900 = 0,661 tentatives, proche de notre prédiction
+théorique de 0,667 (2/3). Sur qualite_6, il réussit même 751/900 = 0,834,
+car la plupart des combinaisons tirées au hasard finissent par atteindre la
 cible
 
 Le glouton pur (T = 0) lui par contre est fragile car:
-Sur qualite_6, le glouton par valeur échoue à 100 % (0/900), car il prend 
-toujours le gros objet (9, 19) qui bloque toute la capacité restante, alors que 
-le glouton par densité réussit à 100 % (900/900), car il prend toujours les 
-petits objets rentables qui remplissent le sac exactement. Même constat sur 
-compromis_10 : le glouton par densité échoue à 100 % (0/900), car il tombe 
+Sur qualite_6, le glouton par valeur échoue à 100 % (0/900), car il prend
+toujours le gros objet (9, 19) qui bloque toute la capacité restante, alors que
+le glouton par densité réussit à 100 % (900/900), car il prend toujours les
+petits objets rentables qui remplissent le sac exactement. Même constat sur
+compromis_10 : le glouton par densité échoue à 100 % (0/900), car il tombe
 toujours sur l'objet A, qui bloque la suite. DOnc il dépend d'un bon critère
 
-Sur une instance avec un piège ET des leurres, ni le glouton ni l'uniforme ne 
-suffisent : il faut une température intermédiaire. Sur compromis_10, 
-l'uniforme ne réussit que 19/900 = 0,0211 (proche de notre calcul théorique de 
-2,5 %), car il se noie parmi les sept objets leurres D. Le glouton échoue 
-totalement (0/900) à cause du piège de l'objet A. C'est le softmax à 
-T = 0,15 qui obtient le meilleur résultat de toutes nos mesures : 
+Sur une instance avec un piège ET des leurres, ni le glouton ni l'uniforme ne
+suffisent : il faut une température intermédiaire. Sur compromis_10,
+l'uniforme ne réussit que 19/900 = 0,0211 (proche de notre calcul théorique de
+2,5 %), car il se noie parmi les sept objets leurres D. Le glouton échoue
+totalement (0/900) à cause du piège de l'objet A. C'est le softmax à
+T = 0,15 qui obtient le meilleur résultat de toutes nos mesures :
 503/900 = 0,5589, soit presque 56 % de réussite
 
 ---
@@ -306,6 +306,7 @@ Cochez une case :
 | Membre | Outil (nom, version ou modèle) | Usage (comprendre, concevoir, coder, déboguer, rédiger, traduire…) | Parties concernées (fichiers, fonctions, questions) |
 |---|---|---|---|
 | RANDRIAMBANONA Valisoa Natacha | Claude (Anthropic), via claude.ai | Comprendre l'énoncé et les notions (graine, validateur), vérifier un calcul, rédiger une première version de réponses, écrire le code de `choisir`, apprendre à utiliser GitHub et Git | Partie 1 question 1 ; Partie 2 questions 4 et 5 ; prise en main de GitHub (dépôt, clone, pull, push) |
+| RAZAFIHARIMANGA Lalasoa Patricia | Claude (Anthropic) et ChatGPT (OpenAI) | Comprendre les consignes, apprendre le fonctionnement des fonctions Python, mieux comprendre les choix d'implémentation, comprendre les méthodes de vérification et de mesure, et améliorer la compréhension des algorithmes utilisés. | Partie 1 : question 2 (fonctions `valider()`, `choisir()` et `tentative()`) ; Partie 2 : questions 2 et 3 (choix d'implémentation), question 6 (vérification et mesures), fonction `qualites()` ; Partie 3 : question 7 (mesures avec les graines 101, 202, 303 et 300 tentatives par graine). |
 
 ### Principales invites (prompts)
 
@@ -347,9 +348,9 @@ Limite repérée : l'IA ne connaissait pas nos fichiers JSON ni notre code, et l
 
 | Membre | Contributions principales (parties, fichiers, fonctions) |
 |---|---|
-| … | … |
-| … | … |
-| … | … |
+| RANDRIAMBANONA Valisoa Natacha | Toutes les partie où l'on devait effectuer des calculs à la main et notamment verification des resultats donnees par le solveur: Partie 1 question 1 ; Partie 2 questions 4 et 5 ainsi que reponses a plusieurs questions dans le compte-rendu README.md |
+| RAHERINANTENAINA Mialy Fandresena | Organisation des dossiers, appel des fonctions écrites dans sacados/solveur.py, les fichiers de experiences/, fonction tentative(), ecriture des fichiers csv, etblissement de la courbe avec Excel |
+| RAZAFIHARIMANGA Lalasoa Patricia | Ecriture et tests des fonctions principales de sacados/solveur.py, fonction valider(), choisir(), la fonction de qualites(), calculs a la main, verification des resultats obtenus dans resultats/|
 
 ---
 
@@ -357,7 +358,10 @@ Limite repérée : l'IA ne connaissait pas nos fichiers JSON ni notre code, et l
 
 Personnes consultées hors du groupe, sites, documentation, livres :
 
-…
+Documentation officielle de python:https://docs.python.org/3/
+Documentation officielle de git: https://git-scm.com/docs/git
+Youtube pour des videos tutoriels sur le problème de sac à dos
+Cours de Python en L3 (Pour les notions sur les fichiers)
 
 ---
 
@@ -365,6 +369,6 @@ Nous certifions que ce compte rendu décrit fidèlement le travail du groupe, qu
 
 | Membre | Date |
 |---|---|
-| … | … |
-| … | … |
-| … | … |
+| RAHERINANTENAINA Mialy Fandresena | 02/12/26 |
+| RAZAFIHARIMANGA Lalasoa Patricia | 02/12/26 |
+| RANDRIAMBANONA Valisoa Natacha | 02/12/26 |
