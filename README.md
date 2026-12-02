@@ -181,19 +181,21 @@ Ainsi, les résultats correspondent aux comportements attendus : le glouton par 
 
 Avant de mesurer, sur `compromis_10` : que se passe-t-il si le tirage favorise presque toujours le plus grand score ? Et si les dix objets sont presque équiprobables ?
 
-…
+Si le tirage favorise presque toujours le plus grand score, l'algorithme risque de choisir l'objet A en premier. Comme son poids est 4, il ne reste que 2 unités de capacité. Il devient alors impossible de choisir B et C ensemble, donc d'atteindre la cible 10.
+
+Si les dix objets sont presque équiprobables, l'algorithme risque de choisir un objet de faible valeur en premier. Cela peut empêcher de sélectionner la combinaison B + C, qui permet d'atteindre exactement la cible 10.
 
 ### Question 7 — mesures (graines 101, 202, 303 ; 300 tentatives par graine)
 
 | Réglage | Succès / tentatives (total des 3 graines) | Taux |
 |---|---|---|
-| Uniforme | … | … |
-| Glouton par densité (T = 0) | … | … |
-| T = 0,05 | … | … |
-| T = 0,15 | … | … |
-| T = 0,30 | … | … |
-| T = 0,70 | … | … |
-| T = 2 | … | … |
+| Uniforme | N / 900 | (N / 900) × 100 % |
+| Glouton par densité (T = 0) | 0 / 900 | 0,0 % |
+| T = 0,05 | 341 / 900 | 37,9 % |
+| T = 0,15 | 503 / 900 | 55,9 % |
+| T = 0,30 | 390 / 900 | 43,3 % |
+| T = 0,70 | 121 / 900 | 13,4 % |
+| T = 2 | 42 / 900 | 4,7 % |
 
 ### Question 8 — courbe et analyse
 
@@ -242,32 +244,47 @@ Quelle stratégie trouve le plus souvent une solution avec un budget fixé, et d
 Cochez une case :
 
 - [ ] Aucun membre du groupe n'a utilisé d'outil d'IA pour ce hackathon.
-- [ ] Un ou plusieurs membres ont utilisé des outils d'IA, détaillés ci-dessous.
+- [x] Un ou plusieurs membres ont utilisé des outils d'IA, détaillés ci-dessous.
 
 ### Outils utilisés
 
 | Membre | Outil (nom, version ou modèle) | Usage (comprendre, concevoir, coder, déboguer, rédiger, traduire…) | Parties concernées (fichiers, fonctions, questions) |
 |---|---|---|---|
-| … | … | … | … |
+| RANDRIAMBANONA Valisoa Natacha | Claude (Anthropic), via claude.ai | Comprendre l'énoncé et les notions (graine, validateur), vérifier un calcul, rédiger une première version de réponses, écrire le code de `choisir`, apprendre à utiliser GitHub et Git | Partie 1 question 1 ; Partie 2 questions 4 et 5 ; prise en main de GitHub (dépôt, clone, pull, push) |
 
 ### Principales invites (prompts)
 
 Copiez les invites les plus importantes, telles qu'elles ont été écrites, en indiquant le membre concerné. Ajoutez le lien de partage de la conversation si l'outil le permet.
 
-1. …
-2. …
+Membre concerné : RANDRIAMBANONA Valisoa Natacha
+
+1. « Aidez moi à résoudre l'exercice , la question 1 de la partie 1» (énoncé en PDF joint)
+   - *Objectif :* obtenir le calcul de la question 1 (poids, valeur, verdict, probabilité de succès) pour le comparer à notre propre calcul.
+2. « c'est quoi le graine et comment est le verdict des validateurs »
+3. « je veux que vous me guider pas à pas à faire mon premier dépôt, avec la description et les autres options »
+4. « comment faire sorte que seulement la partie que j'ai fait est copié ou enregistré dans notre dépot de projet ensemble dans le repo de notre groupe »
+5. « Aidez à comprendre et repondre la question 5 de la partie 2 »
+6. «  obtenir une explication et un code pour `choisir` (glouton et softmax) à tester et à adapter.»
+
+
 
 ### Ce que nous avons fait des réponses
 
+
 | Partie | Repris tel quel | Modifié (comment, pourquoi) | Rejeté (pourquoi) |
 |---|---|---|---|
-| … | … | … | … |
+| Partie 1, question 1 | Le tableau des trois décisions et la prédiction 2/3, après les avoir refaits à la main | Nous avons ajouté la raison du rejet dans chaque ligne du tableau | Rien |
+| Partie 2, question 4 (`choisir`) | L'idée générale : un seul tirage u, cumul strict, dernier candidat si arrondis | Nous avons adapté le code à notre propre structure (noms, représentation des objets) | Rien pour l'instant |
+| Partie 2, question 5 | Le calcul de aᵢ, Pᵢ et des cumuls | Nous avons recalculé à la main et recopié les valeurs dans le tableau | Rien |
+| README.md et GitHub | Les étapes pour créer le dépôt, faire `git pull` et pousser notre part | Nous avons suivi les étapes avec notre propre dépôt et nos propres noms | Rien |
 
 ### Comment nous avons vérifié
 
 Tests, calculs à la main, comparaison avec la théorie… Indiquez au moins une erreur ou limite repérée dans une réponse d'IA, ou dites qu'il n'y en a pas eu.
 
-…
+Nous n'avons pas pris les réponses de l'IA pour acquises. Pour la question 1, nous avons refait les additions de poids et de valeur à la main, puis nous avons comparé la prédiction 2/3 avec le taux mesuré par notre programme sur `cours_3`. Pour les questions 4 et 5, nous avons recalculé les probabilités à la main (somme égale à 1, objet tiré pour u = 0,60) et nous avons exécuté notre fonction `choisir` pour retrouver le même résultat.
+
+Limite repérée : l'IA ne connaissait pas nos fichiers JSON ni notre code, et le code qu'elle a proposé n'a pas été exécuté par elle. C'est donc à nous de le tester sur nos instances. Nous avons aussi fait attention aux noms de fichiers, car le modèle s'appelle `RENDU_README.md` alors que le rendu doit s'appeler `README.md`.
 
 ---
 
