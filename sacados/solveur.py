@@ -4,6 +4,16 @@ import math
 # FONCTION VALIDER (knapsackvalidator)
 # Ceci est la fonction qui est partagee pour tous les solveurs
 
+# FONCTION QUALITES
+
+def qualites(objets, critere="valeur"):
+    if critere == "valeur":
+        return [o["valeur"] for o in objets]
+    elif critere == "densite":
+        return [o["valeur"] / o["poids"] for o in objets]
+    else:
+        raise ValueError(f"critère inconnu : {critere}")
+
 def valider(objets, K, V, indices):
 
     n = len(objets) # nombre d'objets
