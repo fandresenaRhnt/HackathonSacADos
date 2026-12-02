@@ -265,15 +265,21 @@ Membre concerné : RANDRIAMBANONA Valisoa Natacha
 
 ### Ce que nous avons fait des réponses
 
+
 | Partie | Repris tel quel | Modifié (comment, pourquoi) | Rejeté (pourquoi) |
 |---|---|---|---|
-| … | … | … | … |
+| Partie 1, question 1 | Le tableau des trois décisions et la prédiction 2/3, après les avoir refaits à la main | Nous avons ajouté la raison du rejet dans chaque ligne du tableau | Rien |
+| Partie 2, question 4 (`choisir`) | L'idée générale : un seul tirage u, cumul strict, dernier candidat si arrondis | Nous avons adapté le code à notre propre structure (noms, représentation des objets) | Rien pour l'instant |
+| Partie 2, question 5 | Le calcul de aᵢ, Pᵢ et des cumuls | Nous avons recalculé à la main et recopié les valeurs dans le tableau | Rien |
+| README.md et GitHub | Les étapes pour créer le dépôt, faire `git pull` et pousser notre part | Nous avons suivi les étapes avec notre propre dépôt et nos propres noms | Rien |
 
 ### Comment nous avons vérifié
 
 Tests, calculs à la main, comparaison avec la théorie… Indiquez au moins une erreur ou limite repérée dans une réponse d'IA, ou dites qu'il n'y en a pas eu.
 
-…
+Nous n'avons pas pris les réponses de l'IA pour acquises. Pour la question 1, nous avons refait les additions de poids et de valeur à la main, puis nous avons comparé la prédiction 2/3 avec le taux mesuré par notre programme sur `cours_3`. Pour les questions 4 et 5, nous avons recalculé les probabilités à la main (somme égale à 1, objet tiré pour u = 0,60) et nous avons exécuté notre fonction `choisir` pour retrouver le même résultat.
+
+Limite repérée : l'IA ne connaissait pas nos fichiers JSON ni notre code, et le code qu'elle a proposé n'a pas été exécuté par elle. C'est donc à nous de le tester sur nos instances. Nous avons aussi fait attention aux noms de fichiers, car le modèle s'appelle `RENDU_README.md` alors que le rendu doit s'appeler `README.md`.
 
 ---
 
