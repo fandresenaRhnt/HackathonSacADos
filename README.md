@@ -23,15 +23,15 @@ Sujet : [github.com/AndryRAB/hackathon-sac-a-dos](https://github.com/AndryRAB/ha
 | | |
 |---|---|
 | **Langage et version** | Python 3.14.10 |
-| **Bibliothèques utilisées** (et pourquoi) | … |
-| **Générateur pseudo-aléatoire** | … (lequel, comment il est initialisé) |
-| **Graines** | … |
-| **Tentatives par graine et par réglage** | … |
+| **Bibliothèques utilisées** (et pourquoi) | `random` (tirages aléatoires et graines), `math` (fonction `exp` du softmax) |
+| **Générateur pseudo-aléatoire** | `random` de Python, initialisé par `random.seed(graine)` avant chaque série de 300 tentatives |
+| **Graines** | 101, 202, 303 |
+| **Tentatives par graine et par réglage** | 300 tentatives pour chaque graine, avec le réglage uniforme. |
 
 Commandes pour relancer chaque expérience, depuis la racine du dépôt :
 
 ```
-…
+py -m experiences.p1_controle
 ```
 
 Organisation du dépôt (un mot par fichier ou dossier) :
