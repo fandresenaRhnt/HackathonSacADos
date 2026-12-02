@@ -1,17 +1,17 @@
 # Sac à dos 0–1 — compte rendu
 
-**Groupe :** … (5 étudiants au plus) · **Mention et niveau :** …
+**Groupe :** 3 étudiantes (5 étudiants au plus) · **Mention et niveau :** IGGLIA 4 A
 
 | Membre (NOM, prénom) | Compte GitHub |
 |---|---|
-| … | @… |
-| … | @… |
-| … | @… |
+| RAHERINANTENAINA Mialy Fandresena | @fandresenaRhnt |
+| RAZAFIHARIMANGA Lalasoa Patricia | @lalasoapatricia1406 |
+| RANDRIAMBANONA Valisoa Natacha | @VallsRandria |
 
 | | |
 |---|---|
 | **Dépôt** | https://github.com/… |
-| **Adresse renseignée dans le [formulaire de rendu](https://docs.google.com/forms/d/e/1FAIpQLSfdw0EA7a1sWar1eDTjVG7BGPA1To9a1hycb2p0MtQXJVK3vQ/viewform)** | Oui / Non |
+| **Adresse renseignée dans le [formulaire de rendu](https://docs.google.com/forms/d/e/1FAIpQLSfdw0EA7a1sWar1eDTjVG7BGPA1To9a1hycb2p0MtQXJVK3vQ/viewform)** | Oui |
 | **Date du dernier commit** | … |
 
 Sujet : [github.com/AndryRAB/hackathon-sac-a-dos](https://github.com/AndryRAB/hackathon-sac-a-dos) · ISPM — [www.ispm-edu.com](https://www.ispm-edu.com)
@@ -22,7 +22,7 @@ Sujet : [github.com/AndryRAB/hackathon-sac-a-dos](https://github.com/AndryRAB/ha
 
 | | |
 |---|---|
-| **Langage et version** | … |
+| **Langage et version** | Python 3.14.10 |
 | **Bibliothèques utilisées** (et pourquoi) | … |
 | **Générateur pseudo-aléatoire** | … (lequel, comment il est initialisé) |
 | **Graines** | … |
@@ -37,7 +37,11 @@ Commandes pour relancer chaque expérience, depuis la racine du dépôt :
 Organisation du dépôt (un mot par fichier ou dossier) :
 
 ```
-…
+sacados/ : Le dossier principal de notre dépôt, contenant les les fichiers des fonctions valider(), choisir()...
+experiences/ : appelle les fonctions de sacados avec les graines 101, 202, 303 et écrit les CSV.
+resultats/ contient les CSV et l'image de la courbe.
+tests/ : Pour effectuer quelques testes simples
+README.md : compte rendu
 ```
 
 Format de nos fichiers CSV (une ligne par réglage et par graine) : colonnes et sens de chacune.
