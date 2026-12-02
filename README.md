@@ -340,9 +340,9 @@ Limite repérée : l'IA ne connaissait pas nos fichiers JSON ni notre code, et l
 
 | Membre | Contributions principales (parties, fichiers, fonctions) |
 |---|---|
-| … | … |
-| … | … |
-| … | … |
+| RANDRIAMBANONA Valisoa Natacha | Toutes les partie où l'on devait effectuer des calculs à la main et notamment verification des resultats donnees par le solveur: Partie 1 question 1 ; Partie 2 questions 4 et 5 ainsi que reponses a plusieurs questions dans le compte-rendu README.md |
+| RAHERINANTENAINA Mialy Fandresena | Organisation des dossiers, appel des fonctions écrites dans sacados/solveur.py, les fichiers de experiences/, fonction tentative(), ecriture des fichiers csv, etblissement de la courbe avec Excel |
+| RAZAFIHARIMANGA Lalasoa Patricia | Ecriture et tests des fonctions principales de sacados/solveur.py, fonction valider(), choisir(), la fonction de qualites(), calculs a la main, verification des resultats obtenus dans resultats/|
 
 ---
 
@@ -350,7 +350,10 @@ Limite repérée : l'IA ne connaissait pas nos fichiers JSON ni notre code, et l
 
 Personnes consultées hors du groupe, sites, documentation, livres :
 
-…
+Documentation officielle de python:https://docs.python.org/3/
+Documentation officielle de git: https://git-scm.com/docs/git
+Youtube pour des videos tutoriels sur le problème de sac à dos
+Cours de Python en L3 (Pour les notions sur les fichiers)
 
 ---
 
@@ -358,6 +361,6 @@ Nous certifions que ce compte rendu décrit fidèlement le travail du groupe, qu
 
 | Membre | Date |
 |---|---|
-| … | … |
-| … | … |
-| … | … |
+| RAHERINANTENAINA Mialy Fandresena | 02/12/26 |
+| RAZAFIHARIMANGA Lalasoa Patricia | 02/12/26 |
+| RANDRIAMBANONA Valisoa Natacha | 02/12/26 |
