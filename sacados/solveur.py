@@ -48,7 +48,7 @@ def choisir_softmax(candidats, scores, T, rng):
             return j
     return candidats[-1]
 
-#FONCTION CHOISIR
+#FONCTION CHOISIR, etendu
 
 def choisir(candidats, rng, scores=None, T=None):
     if scores == None:
