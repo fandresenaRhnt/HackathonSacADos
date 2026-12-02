@@ -250,7 +250,7 @@ Tableau ou fichier CSV de référence : …
 
 En deux phrases : quelle partie du tirage serait réutilisable pour choisir le prochain token d'un modèle de langage, et d'où proviendraient alors les scores ?
 
-…
+La partie du tirage qui serait réutilisable pour choisir le prochain token d'un modèle de langage est la celle de choisir_softmax, les scores proviendraient d'un RNA
 
 ---
 
@@ -258,7 +258,30 @@ En deux phrases : quelle partie du tirage serait réutilisable pour choisir le p
 
 Quelle stratégie trouve le plus souvent une solution avec un budget fixé, et dans quelles conditions ? Appuyez chaque affirmation sur un chiffre mesuré.
 
-…
+Toutes les stratégies ne sont pas mauvaises ni bonnes en soi. Cela dépend de la présence ou 
+non d'un piège dans l'instance
+
+Quand il n'y a pas de piège, l'uniforme suffit déjà très bien. Sur `cours_3`, 
+l'uniforme réussit 595/900 = 0,661 tentatives, proche de notre prédiction 
+théorique de 0,667 (2/3). Sur qualite_6, il réussit même 751/900 = 0,834, 
+car la plupart des combinaisons tirées au hasard finissent par atteindre la 
+cible
+
+Le glouton pur (T = 0) lui par contre est fragile car:
+Sur qualite_6, le glouton par valeur échoue à 100 % (0/900), car il prend 
+toujours le gros objet (9, 19) qui bloque toute la capacité restante, alors que 
+le glouton par densité réussit à 100 % (900/900), car il prend toujours les 
+petits objets rentables qui remplissent le sac exactement. Même constat sur 
+compromis_10 : le glouton par densité échoue à 100 % (0/900), car il tombe 
+toujours sur l'objet A, qui bloque la suite. DOnc il dépend d'un bon critère
+
+Sur une instance avec un piège ET des leurres, ni le glouton ni l'uniforme ne 
+suffisent : il faut une température intermédiaire. Sur compromis_10, 
+l'uniforme ne réussit que 19/900 = 0,0211 (proche de notre calcul théorique de 
+2,5 %), car il se noie parmi les sept objets leurres D. Le glouton échoue 
+totalement (0/900) à cause du piège de l'objet A. C'est le softmax à 
+T = 0,15 qui obtient le meilleur résultat de toutes nos mesures : 
+503/900 = 0,5589, soit presque 56 % de réussite
 
 ---
 
