@@ -59,13 +59,20 @@ Format de nos fichiers CSV (une ligne par réglage et par graine) : colonnes et 
 
 | Décision x | Ensemble | Poids emporté Σ wᵢxᵢ | Valeur emportée Σ vᵢxᵢ | Verdict du validateur (et raison) |
 |---|---|---|---|---|
-| (1, 1, 0) | {A, B} | … | … | … |
-| (1, 0, 0) | {A} | … | … | … |
-| (0, 1, 1) | {B, C} | … | … | … |
+| (1, 1, 0) | {A, B} | 4 + 3 = 7 | 7 + 5 = 12 | Rejeté : poids 7 > K = 6 (la valeur 12 ≥ 10 suffirait mais 7 dépasse la capacité K) |
+| (1, 0, 0) | {A} | 4 | 7 | Rejeté : valeur 7 < V = 10 (le poids 4 ≤ 6 est correct mais 7 ne suffit pas à atteindre le seuil 10
+) |
+| (0, 1, 1) | {B, C} | 3 + 3 = 6 | 5 + 5 = 10 | Accepté : poids 6 ≤ 6 et valeur 10 ≥ 10 |
 
 **Prédiction** de la probabilité de succès d'une tentative uniforme, avec le raisonnement :
 
-…
+Le seul témoin valide est {B, C}. À la première étape, le sac est vide et les trois objets tiennent, donc chacun est tiré avec la probabilité 1/3.
+
+- On tire A (probabilité 1/3) : poids 4, valeur 7 < 10. Ni B ni C ne tient (4 + 3 = 7 > 6), la liste est épuisée : **échec**.
+- On tire B (probabilité 1/3) : poids 3, valeur 5 < 10. A ne tient plus (3 + 4 = 7 > 6), seul C est admissible et il est tiré avec la probabilité 1 : poids 6, valeur 10 : **succès**.
+- On tire C (probabilité 1/3) : par symétrie, B est tiré ensuite avec la probabilité 1 : **succès**.
+
+P(succès) = 1/3 × 0 + 1/3 × 1 + 1/3 × 1 = **2/3 ≈ 0,667**
 
 ### Questions 2 et 3 — nos choix d'implémentation
 
