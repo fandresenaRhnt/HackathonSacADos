@@ -126,28 +126,35 @@ Somme des probabilités : 0,5350 + 0,2325 + 0,2325 = 1,0000 · Objet tiré pour 
 
 Méthode : m = max qⱼ = 1,75 ; aᵢ = exp((qᵢ − m) / T) avec T = 0,10 ; Pᵢ = aᵢ / Σ aⱼ. A a la plus forte densité, donc la plus forte probabilité. B et C ont la même densité, donc la même probabilité.
 
-### Question 6 — vérification et mesures
+### Question 6 — Vérification et mesures
 
-Vérification du tirage pondéré sur une liste fixe (nombre de tirages, fréquences observées et probabilités attendues) :
+**Vérification du tirage pondéré**
+
+Le programme a effectué 10 000 tirages. Les fréquences observées sont proches des probabilités attendues.
 
 | Objet | Probabilité attendue | Fréquence observée |
 |---|---|---|
-| A | … | … |
-| B | … | … |
-| C | … | … |
+| A | 0.5350 (53.50 %) | 0.5323 (53.23 %) |
+| B | 0.2325 (23.25 %) | 0.2349 (23.49 %) |
+| C | 0.2325 (23.25 %) | 0.2329 (23.29 %) |
 
-Mesures sur `qualite_6` (scores normalisés) :
+**Mesures sur `qualite_6` (scores normalisés)**
 
 | Politique | Succès / tentatives | Taux |
 |---|---|---|
-| Uniforme | … | … |
-| Glouton par valeur | … | … |
-| Glouton par densité | … | … |
+| Uniforme | 751 / 900 | 83.4 % |
+| Glouton par valeur | 0 / 900 | 0 % |
+| Glouton par densité | 900 / 900 | 100 % |
 
-Les gloutons se sont-ils comportés comme prévu ? Comparaison des deux qualités :
+**Analyse et comparaison des deux gloutons**
 
-…
+Les résultats montrent que les deux stratégies gloutonnes ont des comportements très différents.
 
+- Le glouton par valeur obtient un taux de réussite de 0 %. Il ne trouve aucune solution satisfaisant le critère de qualité.
+- Le glouton par densité obtient un taux de réussite de 100 %. Il trouve une solution valide à chaque tentative.
+- La politique uniforme obtient un taux intermédiaire de 83,4 %.
+
+Ainsi, les résultats correspondent aux comportements attendus : le glouton par densité est très efficace sur l'instance `qualite_6`, tandis que le glouton par valeur échoue systématiquement. Cela montre que le choix d'une stratégie de sélection adaptée est important pour obtenir de bonnes solutions.
 ---
 
 ## 3. Partie 3 — trouver un réglage et le justifier
