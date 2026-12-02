@@ -26,7 +26,7 @@ Sujet : [github.com/AndryRAB/hackathon-sac-a-dos](https://github.com/AndryRAB/ha
 | **Bibliothèques utilisées** (et pourquoi) | `random` (choix aléatoires et graines), `json` (lecture des instances au format JSON), `csv` (enregistrement des résultats de nos expériences dans des fichiers CSV), `math` (calculs, notamment `exp` du softmax) |
 | **Générateur pseudo-aléatoire** | Mersenne Twister (module `random` de Python), générateur `rng = random.Random(graine)` initialisé avec la graine |
 | **Graines** | 101, 202, 303 |
-| **Tentatives par graine et par réglage** | 00 tentatives pour chaque graine, avec le réglage uniforme. |
+| **Tentatives par graine et par réglage** | 300 tentatives pour chaque graine, avec le réglage uniforme. |
 
 Commandes pour relancer chaque expérience, depuis la racine du dépôt :
 
