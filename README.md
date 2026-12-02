@@ -23,11 +23,8 @@ Sujet : [github.com/AndryRAB/hackathon-sac-a-dos](https://github.com/AndryRAB/ha
 | | |
 |---|---|
 | **Langage et version** | Python 3.14.10 |
-| **Bibliothèques utilisées** (et pourquoi) | random-pour faire des choix aleatoires
-                                              json- pour de lire les données des instances enregistrées dans les fichiers JSON
-                                              csv- afin d'enregistrer les résultats de nos expériences dans des fichiers CSV 
-                                              math-pour effectuer les calculs mathematiques-les formules dans le sujet et de noscours|
-| **Générateur pseudo-aléatoire** | … (lequel, comment il est initialisé) |
+| **Bibliothèques utilisées** (et pourquoi) | random-pour faire des choix aleatoires, json- pour de lire les données des instances  enregistrées dans les fichiers JSON, csv- afin d'enregistrer les résultats de nos expériences dans des fichiers CSV, math-pour effectuer les calculs,mathematiques-les formules dans le sujet et de noscours|
+| **Générateur pseudo-aléatoire** | Mersenne Twister par le biblio random, rng = random.Random(graine) |
 | **Graines** | … |
 | **Tentatives par graine et par réglage** | … |
 
