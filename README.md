@@ -186,7 +186,7 @@ Si les dix objets sont presque équiprobables, l'algorithme risque de choisir un
 
 | Réglage | Succès / tentatives (total des 3 graines) | Taux |
 |---|---|---|
-| Uniforme | N / 900 | N ÷ 9 % |
+| Uniforme | N / 900 | (N / 900) × 100 % |
 | Glouton par densité (T = 0) | 0 / 900 | 0,0 % |
 | T = 0,05 | 341 / 900 | 37,9 % |
 | T = 0,15 | 503 / 900 | 55,9 % |
