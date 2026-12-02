@@ -48,7 +48,16 @@ README.md : compte rendu
 
 Format de nos fichiers CSV (une ligne par réglage et par graine) : colonnes et sens de chacune.
 
-…
+| Colonne       | Sens                                                                 |
+|---------------|-----------------------------------------------------------------------|
+| `instance`    | Nom de l'instance mesurée (`cours_3`, `qualite_6`, `compromis_10`) |
+| `politique`   | Règle de choix utilisée : `uniforme`, `glouton_valeur`, `glouton_densite`, ou `softmax` |
+| `temperature` | Valeur de T pour le softmax (0,05 ; 0,15 ; 0,30 ; 0,70 ; 2) ; 0 pour un glouton ; vide/`None` pour l'uniforme, qui n'utilise pas de score |
+| `graine`      | Graine du générateur pseudo-aléatoire utilisée pour cette série de tentatives (101, 202 ou 303) |
+| `tentatives`  | Nombre de tentatives lancées avec cette graine et ce réglage (300 dans nos mesures) |
+| `succes`      | Nombre de ces tentatives ayant trouvé un témoin valide |
+
+Le taux de succès d'un réglage se recalcule en sommant `succes` et `tentatives` sur ses 3 graines, puis en divisant : `taux = Σ succes / Σ tentatives`. Nous n'enregistrons pas directement le taux par ligne, pour que le lecteur puisse vérifier le calcul lui-même à partir des données brutes.
 
 ---
 
