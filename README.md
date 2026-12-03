@@ -12,7 +12,7 @@
 |---|---|
 | **Dépôt** | https://github.com/fandresenaRhnt/HackathonSacADos |
 | **Adresse renseignée dans le [formulaire de rendu](https://docs.google.com/forms/d/e/1FAIpQLSfdw0EA7a1sWar1eDTjVG7BGPA1To9a1hycb2p0MtQXJVK3vQ/viewform)** | Oui |
-| **Date du dernier commit** | … |
+| **Date du dernier commit** | 03/12/2026 |
 
 Sujet : [github.com/AndryRAB/hackathon-sac-a-dos](https://github.com/AndryRAB/hackathon-sac-a-dos) · ISPM — [www.ispm-edu.com](https://www.ispm-edu.com)
 
