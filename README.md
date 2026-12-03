@@ -307,6 +307,7 @@ Cochez une case :
 |---|---|---|---|
 | RANDRIAMBANONA Valisoa Natacha | Claude (Anthropic), via claude.ai | Comprendre l'énoncé et les notions (graine, validateur), vérifier un calcul, rédiger une première version de réponses, écrire le code de `choisir`, apprendre à utiliser GitHub et Git | Partie 1 question 1 ; Partie 2 questions 4 et 5 ; prise en main de GitHub (dépôt, clone, pull, push) |
 | RAZAFIHARIMANGA Lalasoa Patricia | Claude (Anthropic) et ChatGPT (OpenAI) | Comprendre les consignes, apprendre le fonctionnement des fonctions Python, mieux comprendre les choix d'implémentation, comprendre les méthodes de vérification et de mesure, et améliorer la compréhension des algorithmes utilisés. | Partie 1 : question 2 (fonctions `valider()`, `choisir()` et `tentative()`) ; Partie 2 : questions 2 et 3 (choix d'implémentation), question 6 (vérification et mesures), fonction `qualites()` ; Partie 3 : question 7 (mesures avec les graines 101, 202, 303 et 300 tentatives par graine). |
+| RAHERINANTENAINA Mialy Fandresena | Claude Sonnet 5.5, haiku 5.5 et ChatGPT | Comprendre le sujet, comprendre les polycopies et les attentes du cours, coder une fonction, rédiger de manière claire nos pensées certaines explications | le dossier experiences/, solveur.py, mesures.py et README.md, partie 1 et 3 |
 
 ### Principales invites (prompts)
 
@@ -321,6 +322,11 @@ Membre concerné : RANDRIAMBANONA Valisoa Natacha
 4. « comment faire sorte que seulement la partie que j'ai fait est copié ou enregistré dans notre dépot de projet ensemble dans le repo de notre groupe »
 5. « Aidez à comprendre et repondre la question 5 de la partie 2 »
 6. «  obtenir une explication et un code pour `choisir` (glouton et softmax) à tester et à adapter.»
+
+Membre concerné : RAHERINANTENAINA Mialy Fandresena
+-J'aimerais que tu te comportes comme un prof d'info ou même mieux, un coach qui forme vraiment. Nous allons parler d'algorithmique avancée, je vais te fournir le slide du cours ainsi que la polycopie et tu devras m'apprendre de quoi le cours parle sur chaque section. Attention, je suis peut-etre en M1 en informatique mais considère que je suis en premiere annee, pour que l'apprentissage passe vraiment. Tu peux par exemple m'indiquer "regarde la page 2 du slide, cela veut dire..." Si tu as des questions pour moi poses-les afin d'ameliorer l'apprentissage. Le mieux serait que tu eclaircisse sur les termes techniques notamment.
+-Nous utilisons python, aides-moi d'abord a structure le repo git, quels fichiers utilise/creer? j'ai decide d'utiliser une autre branche dev autre que main pour pouvoir travailler plus clairement
+-Actuellement, notre groupe travail sur la partie 1, je suis chargé de repondre à la question 3 de la partie 1, est-ce qu'elle depend de la question 2? Quels fichier est concerné pour repondre à cette question 3?
 
 
 
